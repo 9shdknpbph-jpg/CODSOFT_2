@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness Training | CodSoft Task 2</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #7dd3fc;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+
+        .card {
+            background-color: #0f172a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .red-flag {
+            border-left-color: #f43f5e;
+        }
+
+        .quiz-question {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-question label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0369a1;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background-color: #064e3b;
+            color: #6ee7b7;
+        }
+
+        .warning {
+            background-color: #7c2d12;
+            color: #fdba74;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛡️ Phishing Awareness Module</h1>
+        <p class="subtitle">CodSoft Cyber Security Internship — Task 2</p>
+
+        <h2>1. What is Phishing?</h2>
+        <div class="card">
+            Phishing is a type of social engineering attack where attackers disguise themselves as trustworthy
+            organizations (like banks, tech companies, or government agencies) to trick victims into sharing sensitive
+            information such as passwords, OTPs, or credit card details.
+        </div>
+
+        <h2>2. Common Red Flags to Watch For</h2>
+        <div class="card red-flag">
+            <ul>
+                <li><strong>Urgent Threats:</strong> Messages claiming your account will be suspended in 24 hours.</li>
+                <li><strong>Suspicious Sender Address:</strong> Emails like <code>support@paypa1-security.com</code>
+                    instead of the official domain.</li>
+                <li><strong>Unusual Links & Attachments:</strong> Shortened or misspelled URLs asking you to log in
+                    immediately.</li>
+                <li><strong>Requests for Sensitive Info:</strong> Legitimate companies never ask for your password or
+                    OTP via email or SMS.</li>
+            </ul>
+        </div>
+
+        <h2>3. Quick Knowledge Check (Quiz)</h2>
+        <form id="quizForm">
+            <div class="quiz-question">
+                <p><strong>Q1:</strong> You receive an email saying "Your bank account is locked! Click here to verify
+                    your password." What should you do?</p>
+                <label><input type="radio" name="q1" value="a"> Click the link and enter your details quickly.</label>
+                <label><input type="radio" name="q1" value="b"> Ignore the link and contact your bank directly via their
+                    official app or website.</label>
+                <label><input type="radio" name="q1" value="c"> Reply to the email asking if it is real.</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Q2:</strong> Which of the following email addresses looks like a phishing attempt?</p>
+                <label><input type="radio" name="q2" value="a"> alerts@hdfcbank.com</label>
+                <label><input type="radio" name="q2" value="b"> security@apple.com</label>
+                <label><input type="radio" name="q2" value="c"> verify-account@amaz0n-support-update.xyz</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Q3:</strong> True or False: Legitimate companies often ask you to share your OTP over a phone
+                    call or email.</p>
+                <label><input type="radio" name="q3" value="a"> True</label>
+                <label><input type="radio" name="q3" value="b"> False</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Submit Answers</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkQuiz() {
+            const answers = { q1: 'b', q2: 'c', q3: 'b' };
+            let score = 0;
+
+            for (let key in answers) {
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    score++;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            if (score === 3) {
+                resultDiv.className = 'success';
+                resultDiv.innerText = `🎉 Great job! You scored ${score}/3. You can spot phishing attacks easily!`;
+            } else {
+                resultDiv.className = 'warning';
+                resultDiv.innerText = `You scored ${score}/3. Review the red flags above and try again!`;
+            }
+        }
+    </script>
+</body>
+
+</html>
